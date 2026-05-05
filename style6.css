@@ -1,0 +1,57 @@
+body {
+    direction: ltr; 
+    text-align: left;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5%;
+    background-color: #000000;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    background-color: #000000;
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid #000000;
+    text-align: left; 
+}
+
+th {
+    background-color: #0000ea;
+    text-transform: uppercase;
+}
+
+.price {
+    color: #24b8d5;
+    font-weight: bold;
+}
+
+.selection-area {
+    margin: 30px 0;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.selection-area select {
+    padding: 10px;
+    background: #222;
+    color: white;
+    border: 1px solid #2b00ff;
+    border-radius: 4px;
+}

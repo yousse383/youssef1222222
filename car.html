@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع السيارات</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+
+    <header class="main-header">
+  
+        <nav>
+            <ul class="nav-links">
+                 <li><a href="index.html">landing</a></li>
+                  <li><a href="inn.html">invntory</a></li>
+                            <li><a href="car.html">car details</a></li>
+                             <li><a href="book.html">Book test Drive</a></li>
+                            <li><a href="Downloads5.html"> Downloads </a></li>
+                     <li><a href="cata6.html">compar carse </a></li>
+                  <li><a href="calculator7.html">finance</a></li>
+                 <li><a href="contact8.html">about</a></li>
+            </ul>
+        </nav>
+        <div class="header-action">
+          <a href="tt.html" class="btn-360" >تسجيل الدخول
+
+          </a>
+        </div>
+    </header>
+
+    <div class="container"> 
+        <section class="car-details">
+            <h1 class="title">تفاصيل السيارة</h1>
+
+            <div class="gallery-wrapper">
+                <div class="main-display" onclick="openFullView()">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200" id="mainImg">
+                    <button class="btn-360" onclick="active360(event)">🔄 رؤية 360°</button>
+                </div>
+                <div class="thumb-list">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=200" onclick="updateImg(this.src)">
+                    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=200" onclick="updateImg(this.src)">
+                  
+                </div>
+            </div>
+
+            <div class="content-row">
+                <div class="specs-box">
+                    <h3>المواصفات التقنية</h3>
+                    <table class="data-table">
+                        <tr><td>المحرك</td><td>2000 CC Turbo</td></tr>
+                        <tr><td>القوة</td><td>250 حصان</td></tr>
+                        <tr><td>الاستهلاك</td><td>6.5 لتر/100كم</td></tr>
+                    </table>
+                </div>
+                <div class="features-box">
+                    <h3>المميزات الأساسية</h3>
+                    <div class="tags">
+                        <span>Safety</span>
+                      <a href="list.html" class="ttt">Technology</a>
+                        <span>Comfort</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closeOverlay()">
+        <div id="overlayContent"></div>
+    </div>
+
+    <script>
+        function updateImg(s) { document.getElementById('mainImg').src = s.replace('w=200', 'w=1200'); }
+        function openFullView() {
+            const o = document.getElementById('overlay');
+            const c = document.getElementById('overlayContent');
+            o.style.display = "flex";
+            c.innerHTML = `<img src="${document.getElementById('mainImg').src}" style="max-width:90%; border:2px solid #d4af37; border-radius:10px;">`;
+        }
+        function active360(e) {
+            e.stopPropagation();
+            const o = document.getElementById('overlay');
+            const c = document.getElementById('overlayContent');
+            o.style.display = "flex";
+            c.innerHTML = `<div style="color:#d4af37; font-size:24px; padding:100px; border:2px dashed #d4af37;"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=200" onclick="updateImg(this.src)"></div>`;
+        }
+        function closeOverlay() { document.getElementById('overlay').style.display = "none"; }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cars Showroom | Home</title>
+    <link rel="stylesheet" href="style2.css">
+    
+    <style>
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 40px 5%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            transition: 0.4s;
+            border-color: #3498db;
+        }
+
+        .price {
+            font-size: 22px;
+            color: #3498db;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Cars Showroom</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="inn.html">Cars</a>
+        <a href="car.html">Details</a>
+        <a href="book.html">Search</a>
+        <a href="Downloads5.html">Drive Test</a>
+        <a href="cata6.html">Catalog</a>
+        <a href="calculator7.html">Compare</a>
+        <a href="contact8.html">Contact</a>
+        <button onclick="toggleMode()" id="mode-btn">Mode</button>
+    </nav>
+</header>
+
+<div class="container"> 
+
+    <div class="card">
+        <img src="IMG-20260503-WA0077.jpg" alt="BMW">
+        <div class="card-body">
+            <h3>BMW 2025</h3>
+            <ul class="specs">
+                <li>Engine: 3000cc</li>
+                <li>Transmission: Auto</li>
+                <li>Fuel: Petrol</li>
+            </ul>
+            <p class="price">4,000,000$</p>
+            <button class="view-btn">View Details</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="IMG-20260503-WA0078.jpg" alt="Porsche">
+        <div class="card-body">
+            <h3>Porsche 2025</h3>
+            <ul class="specs">
+                <li>Engine: 3600cc</li>
+                <li>Transmission: PDK</li>
+                <li>Status: New</li>
+            </ul>
+            <p class="price">6,000,000$</p>
+            <button class="view-btn">View Details</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="IMG-20260503-WA0079.jpg" alt="Mercedes">
+        <div class="card-body">
+            <h3>Mercedes 2023</h3>
+            <ul class="specs">
+                <li>Engine: 2000cc</li>
+                <li>Transmission: 9G-Tronic</li>
+                <li>Year: 2023</li>
+            </ul>
+            <p class="price">4,000,000$</p>
+            <button class="view-btn">View Details</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="IMG-20260503-WA0076.jpg" alt="lamborghini">
+        <div class="card-body">
+            <h3>Lamborghini 2024</h3>
+            <ul class="specs">
+                <li>Engine: 6.5L v12</li>
+                <li>Top Speed: 350km/h</li>
+                <li>Horsepower: 1001 hp</li>
+            </ul>
+            <p class="price">15,000,000$</p>
+            <button class="view-btn">View Details</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="IMG-20260503-WA0075.jpg" alt="rolls-royce">
+        <div class="card-body">
+            <h3>Rolls-Royce</h3>
+            <ul class="specs">
+                <li>Engine: 6.75L v12</li>
+                <li>Feature: Luxury interior</li>
+            </ul>
+            <p class="price">12,500,000$</p>
+            <button class="view-btn">View Details</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="IMG-20260503-WA0074.jpg" alt="bugatti">
+        <div class="card-body">
+            <h3>Bugatti Chiron</h3>
+            <ul class="specs">
+                <li>Engine: 8.0L w16</li>
+                <li>Top Speed: 440 km/h</li>
+            </ul>
+            <p class="price">20,000,000$</p>
+            <button class="view-btn">View Details</button>
+        </div>
+    </div>
+
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle('light-theme');
+    
+    var btn = document.getElementById('mode-btn');
+    
+    if(document.body.classList.contains('light-theme')) {
+        btn.innerHTML = "Dark Mode";
+    } else {
+        btn.innerHTML = "Light Mode";
+    }
+}
+</script>
+
+</body>

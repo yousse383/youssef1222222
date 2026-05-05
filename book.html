@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Drive Experience - Feel the Thrill</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        
+        }
+        body {
+    background-image: url('p3.jpg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #e0e0e0;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+         .main-header {
+    background: rgba(20, 20, 20, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(245, 235, 220, 0.2);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    margin-bottom: 30px;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-list li a {
+    color: #d4c8b8;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    text-transform: capitalize;
+}
+
+.nav-list li a:hover {
+    color: #f5ebe0;
+    background: rgba(245, 235, 220, 0.08);
+    border-color: rgba(245, 235, 220, 0.2);
+}
+
+.nav-list li a.active {
+    color: #f5ebe0;
+    background: rgba(245, 235, 220, 0.12);
+    border-color: rgba(245, 235, 220, 0.3);
+}
+
+
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(245, 235, 220, 0.2);
+            color: #f5ebe0;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            color: #f5ebe0;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #d4c8b8;
+        }
+
+        .section {
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 235, 220, 0.18);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+            color: #d4c8b8;
+        }
+
+        .section h2 {
+            color: #f5ebe0;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #f5ebe0;
+            border-radius: 2px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 25px 20px;
+            background: rgba(25, 25, 25, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(245, 235, 220, 0.12);
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            background: #3a3a3a;
+            color: #f5ebe0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            border: 2px solid rgba(245, 235, 220, 0.25);
+        }
+
+        .step h3 {
+            color: #f5ebe0;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #b0a090;
+        }
+
+        .terms-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .terms-list li {
+            padding: 14px 18px;
+            background: rgba(25, 25, 25, 0.4);
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 3px solid rgba(245, 235, 220, 0.4);
+            color: #c0b0a0;
+        }
+
+        .booking-form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #c0b0a0;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 14px 18px;
+            border: 1.5px solid rgba(245, 235, 220, 0.2);
+            border-radius: 12px;
+            font-size: 1em;
+            background: rgba(20, 20, 20, 0.5);
+            color: #f5ebe0;
+        }
+
+        .form-group select option {
+            background: #1a1a1a;
+            color: #f5ebe0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-submit {
+            background: #3a3a3a;
+            color: #f5ebe0;
+            border: 1.5px solid rgba(245, 235, 220, 0.35);
+            padding: 16px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #4a4a4a;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .testimonial {
+            background: rgba(25, 25, 25, 0.4);
+            padding: 25px;
+            border-radius: 15px;
+            border-top: 3px solid rgba(245, 235, 220, 0.4);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #c0b0a0;
+        }
+
+        .testimonial .author {
+            font-weight: bold;
+            color: #f5ebe0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(245, 235, 220, 0.12);
+            padding: 18px 0;
+            cursor: pointer;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #f5ebe0;
+            padding-right: 30px;
+            position: relative;
+        }
+
+        .faq-question::before {
+            content: '>';
+            position: absolute;
+            right: 0;
+            color: rgba(245, 235, 220, 0.6);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            margin-top: 12px;
+            color: #a89888;
+            padding-left: 20px;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question::before {
+            transform: rotate(90deg);
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-contact {
+            padding: 15px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-expert {
+            background: rgba(30, 30, 30, 0.6);
+            color: #f5ebe0;
+            border: 1.5px solid rgba(245, 235, 220, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: #1a3320;
+            color: #e0e0e0;
+            border: 1.5px solid #25D366;
+        }
+
+        .footer-text {
+            text-align: center;
+            padding: 20px;
+            color: rgba(200, 185, 165, 0.4);
+            font-size: 0.9em;
+        }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 25px 18px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+        
+    </style>
+</head>
+<body>
+<header class="main-header">
+    <nav class="nav-container">
+        <ul class="nav-list">
+            <li><a href="contact8.html">about</a></li>
+            <li><a href="calculator7.html">finance</a></li>
+            <li><a href="cata6.html">compare cars</a></li>
+            <li><a href="Downloads5.html">Downloads</a></li>
+            <li><a href="book.html">Book test Drive</a></li>
+            <li><a href="car.html">car details</a></li>
+            <li><a href="inn.html">Inventory</a></li>
+            <li><a href="index.html">landing</a></li>
+        </ul>
+    </nav>
+</header>
+    <div class="container">
+
+        <header class="hero">
+            <span style="font-size: 3.5em; display: block; margin-bottom: 20px;">&#127950;</span>
+            <h1>Feel the Thrill Yourself</h1>
+            <p>Book your test drive now — simple steps separate you from the wheel of your dream car</p>
+        </header>
+
+        <section class="section">
+            <h2>How Does the Test Drive Work?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Car</h3>
+                    <p>Browse the available cars and pick the model you like</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Book Your Appointment</h3>
+                    <p>Fill in your details and we will contact you immediately to confirm</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Enjoy the Experience</h3>
+                    <p>Receive your clean car and enjoy an unforgettable test drive</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Test Drive Terms & Conditions</h2>
+            <ul class="terms-list">
+                <li>Minimum age: 21 years old</li>
+                <li>Valid driving license required</li>
+                <li>Approximate test drive duration: 30 minutes</li>
+                <li>Full compliance with traffic laws and regulations</li>
+                <li>The car is fully insured</li>
+                <li>You may bring one accompanying person maximum</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Book Your Test Drive Appointment</h2>
+            <form class="booking-form" id="testDriveForm">
+                <div class="form-group">
+                    <label for="carModel">Select Car Model</label>
+                    <select id="carModel" required>
+                        <option value="">-- Select a car --</option>
+                        <option value="camry">Toyota Camry 2025</option>
+                        <option value="mercedes">mercedes C200 2025</option>
+                        <option value="accord">BMW 2025</option>
+                        <option value="civic">Honda Civic 2025</option>
+                        <option value="tucson">Hyundai Tucson 2025</option>
+                        <option value="sportage">Kia Sportage 2025</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="05xxxxxxxx" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredDate">Preferred Date</label>
+                        <input type="date" id="preferredDate">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Book Your Appointment Now</button>
+            </form>
+        </section>
+
+        <section class="section">
+            <h2>Customer Reviews</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"It was an amazing experience, the team was very cooperative and the car was ready exactly on time. Thank you!"</p>
+                    <span class="author">— Ahmed Mohammed</span>
+                </div>
+                <div class="testimonial">
+                    <p>"First time trying an electric car, and the showroom team explained everything with great patience. I recommend everyone to try it."</p>
+                    <span class="author">— Sara Abdullah</span>
+                </div>
+                <div class="testimonial">
+                    <p>"A professional experience from start to finish. I booked online and everything was well organized. I will definitely come back."</p>
+                    <span class="author">— Khalid Alotaibi</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question">Is there a fee for the test drive?</div>
+                <div class="faq-answer">The test drive is completely free with no hidden fees. Our goal is for you to enjoy the experience before making a purchase decision.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can I test drive more than one car on the same day?</div>
+                <div class="faq-answer">Yes, you can test drive multiple cars based on availability. It's best to inform us in advance which cars you'd like to try.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What happens in case of an accident during the test drive?</div>
+                <div class="faq-answer">All our cars are fully insured. In the unfortunate event of an accident, the insurance covers the costs according to the terms.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can I extend the test drive duration?</div>
+                <div class="faq-answer">The test drive duration can be extended based on availability and the showroom's schedule. Please coordinate with our team in advance.</div>
+            </div>
+        </section>
+
+        <section class="section" style="text-align: center;">
+            <h2>Need Help Choosing?</h2>
+            <p style="margin-bottom: 25px; color: #a89888;">Our team is ready to answer all your questions and help you choose the right car for you</p>
+            <div class="contact-buttons">
+                <a href="#" class="btn-contact btn-expert" id="expertBtn">Talk to an Expert</a>
+                <a href="https://wa.me/9665xxxxxxxx" class="btn-contact btn-whatsapp" target="_blank">WhatsApp for Immediate Help</a>
+            </div>
+        </section>
+
+        <p class="footer-text">&copy; 2025 Car Showroom. All Rights Reserved. | Privacy Policy | Your data is confidential and used only for booking confirmation</p>
+
+    </div>
+
+    <script>
+        var faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(function(item) {
+            item.addEventListener('click', function() {
+                faqItems.forEach(function(otherItem) {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                item.classList.toggle('active');
+            });
+        });
+
+        var form = document.getElementById('testDriveForm');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            var carModel = document.getElementById('carModel');
+            var fullName = document.getElementById('fullName');
+            var phone = document.getElementById('phone');
+
+            var selectedCarText = carModel.options[carModel.selectedIndex].text;
+
+            alert('Thank you ' + fullName.value + '!\n\nWe have received your request to test drive the ' + selectedCarText + '.\n\nWe will contact you soon at ' + phone.value + ' to confirm the appointment.');
+
+            form.reset();
+        });
+
+        var expertBtn = document.getElementById('expertBtn');
+        expertBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Our expert team will contact you shortly. Thank you for your interest!');
+        });
+    
+    var navLinks = document.querySelectorAll('.nav-list li a');
+
+window.addEventListener('scroll', function() {
+    var scrollPos = window.scrollY + 100;
+
+    document.querySelectorAll('.section').forEach(function(section) {
+        var id = section.getAttribute('id');
+        if (id) {
+            var top = section.offsetTop;
+            var height = section.offsetHeight;
+
+            if (scrollPos >= top && scrollPos < top + height) {
+                navLinks.forEach(function(link) {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + id) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        }
+    });
+});
+    
+    
+    </script>
+
+</body>
+</html>

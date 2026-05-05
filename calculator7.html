@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة القروض والتمويل</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 20px;
+        }
+
+   
+        header {
+            background-color: #1e1e1e;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 3px solid #0056b3;
+            margin-bottom: 30px;
+        }
+
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 16px;
+            display: inline-block;
+        }
+
+        header a:hover {
+            color: #4caf50;
+        }
+
+       
+        header a.active {
+            color: #0056b3;
+            font-weight: bold;
+        }
+        
+        .finance-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #1e1e1e;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            border: 1px solid #555;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #004494;
+        }
+
+        #calc-result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .banks-info {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+        }
+
+        .banks-info h3 {
+            font-size: 16px;
+            color: #ccc;
+        }
+
+        .banks-info ul {
+            padding-right: 20px;
+        }
+
+        .banks-info li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+  
+    <header>
+        <a href="index.html">landing</a>
+        <a href="inn.html">invntory</a>
+        <a href="car.html">car details</a>
+        <a href="book.html">Book test Drive</a>
+        <a href="Downloads5.html"> Downloads </a>
+        <a href="cata6.html">compare cars</a>
+        <a href="calculator7.html">finance</a>
+        <a href="contact8.html"> about</a>
+    </header>
+
+    <div class="finance-container">
+        <h2>التمويل وحاسبة القروض</h2>
+
+        <div class="input-box">
+            <label>سعر العربية (جنيه):</label>
+            <input type="number" id="carPrice" placeholder="مثال: 500000">
+        </div>
+
+        <div class="input-box">
+            <label>المقدم (جنيه):</label>
+            <input type="number" id="downPayment" placeholder="مثال: 150000">
+        </div>
+
+        <div class="input-box">
+            <label>عدد السنين:</label>
+            <input type="number" id="years" placeholder="مثال: 5">
+        </div>
+
+        <button onclick="calculateInstallment()">احسب القسط الشهري</button>
+
+        <div id="calc-result"></div>
+
+        <div class="banks-info">
+            <h3>البنوك المتعامل معها المعرض:</h3>
+            <ul>
+                <li>البنك الأهلي المصري</li>
+                <li>بنك مصر</li>
+                <li>البنك التجاري الدولي (CIB)</li>
+                <li>بنك القاهرة</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function calculateInstallment() {
+            let price = document.getElementById("carPrice").value;
+            let down = document.getElementById("downPayment").value;
+            let years = document.getElementById("years").value;
+
+            price = parseFloat(price);
+            down = parseFloat(down);
+            years = parseFloat(years);
+            
+            let resultDiv = document.getElementById("calc-result");
+
+            if (!price || !years || down < 0 || isNaN(down)) {
+                resultDiv.innerHTML = "أدخل بيانات صحيحة عشان نقدر نحسبلك.";
+                resultDiv.style.color = "#ff4c4c";
+                return;
+            }
+
+            if (down >= price) {
+                resultDiv.innerHTML = "المقدم ماينفعش يكون أكبر من أو يساوي سعر العربية.";
+                resultDiv.style.color = "#ff4c4c";
+                return;
+            }
+
+            let remaining = price - down;
+            let totalMonths = years * 12;
+            let monthly = remaining / totalMonths;
+
+            resultDiv.innerHTML = "القسط الشهري التقريبي: " + Math.round(monthly) + " جنيه";
+            resultDiv.style.color = "#4caf50";
+        }
+    </script>
+
+</body>
+</html>
